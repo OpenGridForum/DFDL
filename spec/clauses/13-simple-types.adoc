@@ -1990,6 +1990,10 @@ If the dfdl:length for the bit-string evaluates to M, then the bit-string
 conceptually occupies bits 1 to M of a data stream for purposes of computing its
 value.
 
+If unparsing ends when the data stream is not at a byte boundary, the behavior of
+the unparser for the remaining bits of the last byte is implementation-defined.
+A schema that requires those bits to have specific values must describe them, for example with a final element or an alignment fill region that covers them.
+
 ===== Bits within Bit Strings of Length +<=+ 8
 
 Any time the length in bits, _M_,  is _< 8_, then when set, the bit at position
