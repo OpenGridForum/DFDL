@@ -14,6 +14,18 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-05
+
+(internal v1.2.2)
+| <<dfdl-expression-language>> <<dfdl-functions-table>> Clarified that
+dfdl:testBit and dfdl:setBits use most-significant-bit-first bit order.
+
+<<converting-logical-numbers-to-from-binary-representation>> Clarified
+that when unparsing ends mid-byte that the behavior for the remaining
+bits of that byte are implementation-defined.
+
+See link:https://github.com/OpenGridForum/DFDL/issues/147[(Issue 147)]
+
 a| 2026-11-21
 
 (internal v1.2.2)
