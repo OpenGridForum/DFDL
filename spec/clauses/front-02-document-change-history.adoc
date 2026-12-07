@@ -20,7 +20,7 @@ a| 2026-12-05
 | <<dfdl-expression-language>> <<dfdl-functions-table>> Clarified that
 dfdl:testBit and dfdl:setBits use most-significant-bit-first bit order.
 
-<<converting-logical-numbers-to-from-binary-representation>> Clarified
+<<bit-strings-alignment-and-dfdl-fillbyte>> Clarified
 that when unparsing ends mid-byte that the behavior for the remaining
 bits of that byte are implementation-defined.
 
