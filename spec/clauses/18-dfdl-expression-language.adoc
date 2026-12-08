@@ -884,19 +884,21 @@ excludes any padding or filling.
 The second argument is of type xs:string and must be 'bytes', 'characters', or
 'bits' (Schema Definition Error otherwise) and determines the units of length.
 
-| dfdl:testBit($data, $bitPos)
-| Returns Boolean true if the bit number given by the xs:nonNegativeInteger $bitPos is set on in the xs:unsignedByte given by $data, otherwise returns Boolean false.
+a| dfdl:testBit($data, $bitPos)
+a| Returns Boolean true if the bit number given by the xs:nonNegativeInteger $bitPos
+is set on in the xs:unsignedByte given by $data, otherwise returns Boolean false.
 
- Bits are numbered 1 to 8. Bit 1 is the most significant bit (value 128) and bit 8
- is the least significant bit (value 1), regardless of dfdl:bitOrder.
- It is a Processing Error if $bitPos is not in the range 1 to 8.
+Bits are numbered 1 to 8. Bit 1 is the most significant bit (place value 128)
+and bit 8 is the least significant bit (place value 1), regardless of dfdl:bitOrder.
+It is a Processing Error if $bitPos is not in the range 1 to 8.
 
-| dfdl:setBits($bit1, $bit2, +...+ $bit8)
-| Returns an unsigned byte being the value of the bit positions provided by the Boolean arguments, where true is1, false is 0. The number of arguments must be 8.
+a| dfdl:setBits($bit1, $bit2, +...+ $bit8)
+a| Returns an unsigned byte being the value of the bit positions provided by the
+Integer arguments which must be 1 or 0. The number of arguments must be 8.
 
- $bit1 supplies the most significant bit (value 128) and $bit8 the least significant
- bit (value 1), regardless of dfdl:bitOrder.
- For example, dfdl:setBits(1, 0, 1, 1, 0, 1, 1, 1) returns 183 (hexadecimal B7).
+$bit1 supplies the most significant bit (place value 128) and $bit8 the least
+significant bit (place value 1), regardless of dfdl:bitOrder.
+For example, dfdl:setBits(1, 0, 1, 1, 0, 1, 1, 1) returns 183 (hexadecimal B7).
 
 | dfdl:occursIndex()
 a| Returns the position of the current item of an array as an xs:nonNegativeInteger.
