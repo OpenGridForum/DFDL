@@ -21,8 +21,8 @@ a| 2026-12-05
 dfdl:testBit and dfdl:setBits use most-significant-bit-first bit order.
 
 <<bit-strings-alignment-and-dfdl-fillbyte>> Clarified
-that when unparsing ends mid-byte that the behavior for the remaining
-bits of that byte are implementation-defined.
+that when unparsing ends mid-byte the behavior for the remaining
+bits of that byte is implementation-defined.
 
 See link:https://github.com/OpenGridForum/DFDL/issues/147[(Issue 147)]
 
