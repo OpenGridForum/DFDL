@@ -19,7 +19,7 @@ a| 2026-12-05
 (internal v1.2.2)
 a| <<dfdl-expression-language>> <<dfdl-functions-table>> Clarified that
 dfdl:testBit and dfdl:setBits use most-significant-bit-first bit order.
-Correct argument type for dfdl:setBits to be Integer arguments (not Boolean).
+Changed arguments for dfdl:setBits function from xs:boolean to xs:integer (0 or 1).
 
 <<bit-strings-alignment-and-dfdl-fillbyte>> Clarified
 that when unparsing ends mid-byte the behavior for the remaining
