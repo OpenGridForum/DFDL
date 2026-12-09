@@ -3367,6 +3367,15 @@ separated list of DFDL literal strings that are the possible representations for
 nil.
 On parsing the element value is nil if the trimmed data matches one of the
 string literals in the list.
+It is a Schema Definition Error if the element has text representation,
+dfdl:textTrimKind is 'padChar', and one of the string literals in the list
+begins (when the justification is 'right' or 'center') or ends (when the
+justification is 'left' or 'center') with the pad character, or with %WSP; or
+%WSP+; when the pad character is matched by %WSP;.
+Trimming would remove part of such a literal before the comparison is made, so
+it could never match.
+The pad character and justification are those given by the pad character and
+justification properties for the type of the element.
 On unparsing if the element value is nil the first string literal in the list is
 output.
 

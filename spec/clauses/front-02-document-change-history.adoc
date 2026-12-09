@@ -14,6 +14,16 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-09
+
+(internal v1.2.2)
+| <<properties-for-nillable-elements>> Added a Schema Definition Error for a
+dfdl:nilValue literal that begins or ends with the pad character on a side
+that is trimmed, or with %WSP; or %WSP+; when the pad character is whitespace.
+Trimming removes part of such a literal before the comparison, so it could
+never match.
+See link:https://github.com/OpenGridForum/DFDL/issues/155[(Issue 155)]
+
 a| 2026-11-21
 
 (internal v1.2.2)
