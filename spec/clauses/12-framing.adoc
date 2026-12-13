@@ -1174,6 +1174,7 @@ matching takes place.
 * If there is no match (i.e., the length of the data found to match the pattern
 is zero) it is not a Processing Error but instead it means the length is zero.
 
+[[dfdl-lengthkind-endofparent]]
 ==== dfdl:lengthKind 'endOfParent'
 
 The dfdl:lengthKind 'endOfParent' means that the element is terminated either by
@@ -1269,6 +1270,15 @@ with dfdl:lengthKind 'endOfParent' is padded or filled in the usual manner to
 the required length, by completing the *_LeftPadding_*, *_RightPadding_*,
 *_RightFill_*, *_ElementUnused_*, or *_ChoiceUnused_* regions of the data syntax
 grammar (<<dfdl-data-syntax-grammar>>) as appropriate.
+
+Note: If an optional element with dfdl:lengthKind 'endOfParent' is the last child
+of a parent whose length is fixed (a complex element with dfdl:lengthKind
+'explicit' where dfdl:length is not an expression, or a choice with
+dfdl:choiceLengthKind 'explicit'), and only its position marks its presence, its
+absence may not be representable: the fill written on unparsing can parse as the
+element.
+Give the element a dfdl:initiator or dfdl:discriminator, or use
+dfdl:occursCountKind 'expression'.
 
 [[elements-of-specified-length]]
 ==== Elements of Specified Length

@@ -14,6 +14,23 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+.2+a| 2026-12-13
+
+(internal v1.2.2)
+| <<round-trip-ambiguities>> Stated that a round trip writes the canonical
+representation, with the terms Canonical Infoset, Canonical Representation and
+Round Trip in <<appendix-e-glossary-of-terms>>, the reason in
+<<security-considerations>>, and notes in <<hidden-groups>> and
+<<dfdl-lengthkind-endofparent>>.
+See link:https://github.com/OpenGridForum/DFDL/issues/124[(Issue 124)],
+link:https://github.com/OpenGridForum/DFDL/issues/125[(Issue 125)],
+link:https://github.com/OpenGridForum/DFDL/issues/153[(Issue 153)] and
+link:https://github.com/OpenGridForum/DFDL/issues/154[(Issue 154)]
+
+| <<properties-specific-to-float-double-with-binary-representati>> Specified the
+bit pattern written for NaN when dfdl:binaryFloatRep is 'ieee'.
+See link:https://github.com/OpenGridForum/DFDL/issues/154[(Issue 154)]
+
 a| 2026-11-21
 
 (internal v1.2.2)

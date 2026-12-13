@@ -556,7 +556,23 @@ Since the processor knows its location, and the data stream there (between the
 two separators) is zero-length, it is the absent representation, and so is
 missing.
 
+[[round-trip-ambiguities]]
 ==== Round Trip Ambiguities
+
+A round trip need not reproduce what it started from.
+The Infoset holds values, not how they were represented, so parsing data and
+unparsing the result writes the canonical representation: one form wherever the
+parser accepts several.
+A DFDL schema commonly accepts data that is not in canonical form, and such data
+is not reproduced.
+For example, the first of several delimiters or nil values is written,
+properties affected by dfdl:ignoreCase are written as the DFDL schema gives
+them, %WSP+; is written as a single space (see <<dfdl-character-class-entities>>),
+padding and fill are written as the DFDL schema specifies, and hidden elements
+are written from dfdl:outputValueCalc or their default value.
+This is by design (see <<security-considerations>>).
+A DFDL schema can preserve such details by describing them as elements of the
+Infoset, but this gives up that protection.
 
 The overlapping nature of the possible representations: normal, empty, nil, and
 absent, creates a number of ambiguities where taking an Infoset, unparsing it,

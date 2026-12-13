@@ -960,6 +960,7 @@ parsing that element, the parser MUST subsequently attempt to parse the floating
 elements in the order they are defined in the schema.
 As soon as any such parse is successful this resolves the point of uncertainty.
 
+[[hidden-groups]]
 === Hidden Groups
 
 Some fields in the physical stream provide information about other fields in the
@@ -1058,6 +1059,13 @@ The only difference is that if a required element does not have a default value
 or a dfdl:outputValueCalc then it is a Schema Definition Error instead of a
 Processing Error.
 Note that this can be checked statically.
+
+Note: Elements in a hidden group are not in the Infoset, so their values in
+parsed data are not available when unparsing.
+Each required occurrence is written from its dfdl:outputValueCalc or default
+value, no optional occurrence is written, and a hidden choice writes its first
+branch, so the output can differ from the data that was parsed (see
+<<round-trip-ambiguities>>).
 
 When unparsing a hidden group, it is a Processing Error if an element
 information item is provided in the Infoset for a hidden element.

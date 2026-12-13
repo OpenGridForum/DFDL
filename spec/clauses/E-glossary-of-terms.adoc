@@ -80,6 +80,14 @@ to bit position N+M is a bit string of length M bits.
 integer with value from 0 to 255 inclusive. Hexadecimal digit pairs are commonly
 used to illustrate byte values.
 
+*_Canonical Infoset_* - An Infoset that unparsing and then parsing with the same
+DFDL schema gives back unchanged. See <<round-trip-ambiguities>>.
+
+*_Canonical Representation_* - The representation written when an Infoset is
+unparsed with a given DFDL schema. Where the parser accepts several
+representations of the same Infoset, only this one is written. See
+<<round-trip-ambiguities>>.
+
 *_CCSID_* - see Coded Character Set Identifier.
 
 *_Character_* - An ISO 10646 [<<a-iso10646,ISO10646>>] character having a unique
@@ -413,6 +421,12 @@ references.
 
 They are combined, and the resulting set of annotations is referred to as the
 _resolved set of annotations_ for the schema component.
+
+*_Round Trip_* - Parsing data and unparsing the result, or unparsing an Infoset
+and parsing the result, with the same DFDL schema. A round trip from data
+transforms it into its canonical representation, which need not be the original
+data. A round trip from an Infoset gives back the same Infoset only if it is a
+canonical Infoset. See <<round-trip-ambiguities>>.
 
 *_SBCS_* - See Single Byte Character Set
 
