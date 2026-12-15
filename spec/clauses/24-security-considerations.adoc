@@ -12,14 +12,6 @@ properties that control filling and padding are not defined by the DFDL schema.
 The DFDL processor MUST fail if they are not defined so that it is certain no
 region of the output data has unspecified contents.
 
-For the same reason, unparsing writes the canonical representation of the
-Infoset (see <<round-trip-ambiguities>>).
-Details of parsed data that are not in the Infoset are not carried to the
-output, where they could carry hidden information.
-For example, where a format accepts either LF or CRLF as a line ending, the
-choice on each line could carry one bit of covert data.
-Data that is not valid for the DFDL schema fails to parse and is not passed on.
-
 If regions within a DFDL-described data object are encrypted, then when
 decrypting them proper means MUST be used to assure secure passage of passwords
 to the decrypting software.
@@ -29,3 +21,21 @@ In addition, if encryption passwords/keys are stored in DFDL schema-described
 data, then proper means MUST be used to assure that the decrypted form of these
 passwords is not revealed.
 Such means are beyond the scope of the DFDL language specification.
+
+[[canonicalizing-and-validating-data]]
+=== Canonicalizing and Validating Data by Parsing and Unparsing
+
+DFDL can be used to canonicalize and validate data by parsing it and then
+unparsing the resulting Infoset with the same DFDL schema.
+Data that does not conform to the DFDL schema fails to parse and is not passed
+on.
+The data written is the canonical representation of the Infoset (see
+<<round-trip-ambiguities>>), so it often differs from the data that was parsed.
+This improves security: details of the original data that are not in the
+Infoset are not carried to the output, so they cannot be used to embed covert
+information.
+For example, where a format accepts either LF or CRLF as a line ending, the
+choice on each line could carry one bit of covert data; after unparsing, every
+line ends the same way.
+This complements the requirement that no region of the output data has
+unspecified contents.

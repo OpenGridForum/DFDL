@@ -570,9 +570,10 @@ properties affected by dfdl:ignoreCase are written as the DFDL schema gives
 them, %WSP+; is written as a single space (see <<dfdl-character-class-entities>>),
 padding and fill are written as the DFDL schema specifies, and hidden elements
 are written from dfdl:outputValueCalc or their default value.
-This is by design (see <<security-considerations>>).
-A DFDL schema can preserve such details by describing them as elements of the
-Infoset, but this gives up that protection.
+This is by design (see <<canonicalizing-and-validating-data>>).
+A DFDL schema can preserve such details by describing them as elements so they
+become part of the Infoset, but this has negative security implications (see
+<<security-considerations>>).
 
 The overlapping nature of the possible representations: normal, empty, nil, and
 absent, creates a number of ambiguities where taking an Infoset, unparsing it,

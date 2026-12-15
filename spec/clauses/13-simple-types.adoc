@@ -2309,8 +2309,8 @@ yet been processed.
 The enumeration value 'ieee' refers to the IEEE 754-1985 specification.
 
 When dfdl:binaryFloatRep is 'ieee', any NaN in the data parses as NaN, and NaN
-unparses as hexadecimal 7FC00000 for xs:float and 7FF8000000000000 for
-xs:double, most significant byte first.
+unparses as the bit pattern 7FC00000 (hexadecimal) for xs:float and
+7FF8000000000000 for xs:double, in the byte order given by dfdl:byteOrder.
 
 For both 'ieee' and 'ibm390hex', an xs:float must have a physical length of 4
 bytes.

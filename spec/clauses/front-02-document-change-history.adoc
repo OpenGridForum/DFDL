@@ -20,8 +20,7 @@ ifdef::edition-ogf[]
 | <<round-trip-ambiguities>> Stated that a round trip writes the canonical
 representation, with the terms Canonical Infoset, Canonical Representation and
 Round Trip in <<appendix-e-glossary-of-terms>>, the reason in
-<<security-considerations>>, and notes in <<hidden-groups>> and
-<<dfdl-lengthkind-endofparent>>.
+<<canonicalizing-and-validating-data>>, and a note in <<hidden-groups>>.
 See link:https://github.com/OpenGridForum/DFDL/issues/124[(Issue 124)],
 link:https://github.com/OpenGridForum/DFDL/issues/125[(Issue 125)],
 link:https://github.com/OpenGridForum/DFDL/issues/153[(Issue 153)] and

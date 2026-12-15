@@ -85,8 +85,8 @@ DFDL schema gives back unchanged. See <<round-trip-ambiguities>>.
 
 *_Canonical Representation_* - The representation written when an Infoset is
 unparsed with a given DFDL schema. Where the parser accepts several
-representations of the same Infoset, only this one is written. See
-<<round-trip-ambiguities>>.
+representations of the same Infoset, only the canonical representation is
+written by the unparser. See <<round-trip-ambiguities>>.
 
 *_CCSID_* - see Coded Character Set Identifier.
 
