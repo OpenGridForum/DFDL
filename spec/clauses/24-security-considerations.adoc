@@ -27,8 +27,6 @@ Such means are beyond the scope of the DFDL language specification.
 
 DFDL can be used to canonicalize and validate data by parsing it and then
 unparsing the resulting Infoset with the same DFDL schema.
-Data that does not conform to the DFDL schema fails to parse and is not passed
-on.
 The data written is the canonical representation of the Infoset (see
 <<round-trip-ambiguities>>), so it often differs from the data that was parsed.
 This improves security: details of the original data that are not in the
