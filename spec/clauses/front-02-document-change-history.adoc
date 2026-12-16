@@ -14,6 +14,14 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-16
+
+(internal v1.2.2)
+| <<dfdl-textnumberpattern-for-dfdl-textnumberrep-standard>> Removed the example
+that formats 1997 as "97", and stated that outside scientific notation the
+maximum integer digits cannot be set by a pattern.
+See link:https://github.com/OpenGridForum/DFDL/issues/116[(Issue 116)]
+
 .2+a| 2026-12-13
 
 (internal v1.2.2)
