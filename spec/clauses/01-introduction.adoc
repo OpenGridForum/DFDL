@@ -406,6 +406,8 @@ The goals of version 1.0 are as follows:
 . Avoid features  that require unnecessary data copying.
 . Support round-tripping, that is, read and write data in a described format
 from the same description.
+The data written is the canonical representation, which need not be the data
+that was read (see <<round-trip-ambiguities>> and <<canonicalizing-and-validating-data>>).
 . Keep simple cases simple.
 . Simple descriptions should be "human readable" to the same degree that XSD is.
 
