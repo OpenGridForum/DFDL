@@ -164,7 +164,7 @@ When unparsing, any number of occurrences are expected in the Infoset.
 If validation is enabled, it is a Validation Error if less than XSD minOccurs
 occurrences are found or defaulted, or if more than XSD maxOccurs occurrences
 are found.
-The dfdl:occurs expression is not evaluated.
+The dfdl:occursCount expression is not evaluated.
 The 'count' is the number of occurrences in the augmented Infoset.
 
 It is a Schema Definition Error if dfdl:occursCount is not provided or in scope.
