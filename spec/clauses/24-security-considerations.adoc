@@ -1,3 +1,4 @@
+[[security-considerations]]
 == Security Considerations
 
 All locations MUST be properly initialized before writing to prevent accidental
@@ -20,3 +21,19 @@ In addition, if encryption passwords/keys are stored in DFDL schema-described
 data, then proper means MUST be used to assure that the decrypted form of these
 passwords is not revealed.
 Such means are beyond the scope of the DFDL language specification.
+
+[[canonicalizing-and-validating-data]]
+=== Canonicalizing and Validating Data by Parsing and Unparsing
+
+DFDL can be used to canonicalize and validate data by parsing it and then
+unparsing the resulting Infoset with the same DFDL schema.
+The data written is the canonical representation of the Infoset (see
+<<round-trip-ambiguities>>), so it often differs from the data that was parsed.
+This improves security: details of the original data that are not in the
+Infoset are not carried to the output, so they cannot be used to embed covert
+information.
+For example, where a format accepts either LF or CRLF as a line ending, the
+choice on each line could carry one bit of covert data; after unparsing, every
+line ends the same way.
+This complements the requirement that no region of the output data has
+unspecified contents.
