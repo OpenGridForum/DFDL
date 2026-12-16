@@ -1961,6 +1961,7 @@ a decimal value with an integer and a fractional component.
 A DFDL implementation can use any conversion technique consistent with this
 description.
 
+[[bit-strings-alignment-and-dfdl-fillbyte]]
 ===== Bit strings, Alignment, and dfdl:fillByte
 
 The dfdl:alignmentUnits of 'bits', and dfdl:alignment of '1' can be used to
@@ -1989,6 +1990,10 @@ first bit were at position 1 of the bit stream.
 If the dfdl:length for the bit-string evaluates to M, then the bit-string
 conceptually occupies bits 1 to M of a data stream for purposes of computing its
 value.
+
+If unparsing ends when the data stream is not at a byte boundary, the behavior of
+the unparser for the remaining bits of the last byte is implementation-defined.
+A schema that requires those bits to have specific values must describe them, for example with a final element or an alignment fill region that covers them.
 
 ===== Bits within Bit Strings of Length +<=+ 8
 

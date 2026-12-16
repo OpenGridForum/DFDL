@@ -55,7 +55,7 @@ yet been processed.
 Annotation: dfdl:element,
 
 | [[p-occursstopvalue]]occursStopValue
-| List of DFDL Logical Values
+| List of Logical Values
 
 A whitespace separated list of logical values that specify  the alternative
 logical stop values for the element.
