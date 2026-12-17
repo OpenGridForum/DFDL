@@ -198,13 +198,15 @@ in <<memory-states-for-expression-language-variables>>.
 | false
 | true
 
-| newVariableInstance (without default value)
+| newVariableInstance (with no default value of its own, where the
+dfdl:defineVariable has no default value and no external value was provided)
 3+| tuple doesn't exist
 | false
 | false
 | false
 
-| newVariableInstance (with default value)
+| newVariableInstance (with a default value of its own, or inheriting a
+default value from the dfdl:defineVariable or a value provided externally)
 3+| tuple doesn't exist
 | false
 | false
@@ -250,7 +252,7 @@ in <<memory-states-for-expression-language-variables>>.
 | any
 | any
 | true
-| false
+| true if the variable had been set before the reference, otherwise false
 | true (value is returned)
 | true
 |===
