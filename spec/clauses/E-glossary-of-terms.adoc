@@ -529,7 +529,7 @@ dfdl:decimalSigned="yes".
 if each Infoset item is valid with respect to its corresponding DFDL schema
 component. Validity is about the Infoset and the values it holds. It is
 independent of the data representation when parsing or unparsing. See
-<<validation>> Validation, for a list of the specific value checks that are
+<<validation>> Validation, for the specific value checks that are
 performed when validating a DFDL Infoset against a DFDL schema.
 
 *_Variable-Width Character Encoding_* - A character set encoding where

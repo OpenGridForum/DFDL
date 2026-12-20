@@ -1335,15 +1335,9 @@ processor is not specified by the DFDL specification.
 The validity of an element is recorded in the DFDL Infoset, see
 <<the-dfdl-information-set-infoset>> The DFDL Information Set (Infoset).
 
-The following DFDL schema constructs are allowed in DFDL and are checked if
-applicable when validating:
-
-[arabic]
-. XSD pattern facet;
-. XSD minLength, maxLength;
-. XSD minInclusive, minExclusive, maxInclusive, maxExclusive;
-. XSD enumeration;
-. XSD maxOccurs.
+The constraints described in <<xsd-facets-min-maxoccurs-default-and-fixed>>
+(the XSD facets, XSD minOccurs and maxOccurs, and XSD fixed) are checked, where
+applicable, when validating.
 
 Note that validation is distinct from the checking of DFDL assert or
 discriminator predicates.

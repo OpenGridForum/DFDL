@@ -14,6 +14,15 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-20
+
+(internal v1.2.2)
+| <<validation>> Replaced the list of constructs checked when validating, which
+omitted XSD totalDigits, fractionDigits, minOccurs and fixed, with a reference
+to <<xsd-facets-min-maxoccurs-default-and-fixed>>, which already describes them
+as used for validation.
+See link:https://github.com/OpenGridForum/DFDL/issues/122[(Issue 122)]
+
 a| 2026-12-17
 
 (internal v1.2.2)
