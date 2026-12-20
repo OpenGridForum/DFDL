@@ -287,6 +287,7 @@ write-after-read, and double-write are Schema Definition Errors because they
 indicate the schema is not properly designed to use variables consistent with
 their single-assignment behavior.
 
+[[general-syntax]]
 === General Syntax
 
 DFDL expressions follow the XPath 2.0 syntax rules but are always enclosed in
@@ -315,6 +316,15 @@ type expected by the context, and it is a Schema Definition Error otherwise.
 Some XPath expressions naturally return a sequence of values, and in this case,
 it is also Schema Definition Error if an expression returns a sequence
 containing more than one item.
+
+However, it is a Processing Error if a path step names an element that the
+schema allows at that point but that does not exist in the Infoset, or if the
+index in a path step is less than 1 or greater than the number of occurrences.
+Neither is an error within the argument of fn:count, fn:empty, fn:exists,
+fn:nilled, fn:not or dfdl:checkConstraints, where such a path step gives the
+empty sequence.
+Schema authors are advised to use fn:exists(…) to test for the existence of an
+element when it is possible that it does not exist.
 
 Additionally:
 

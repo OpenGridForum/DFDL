@@ -24,6 +24,13 @@ Error.
 less than 1.
 *** Note: same error for dfdl:testBit if bitPos is not 1..8, or for character
 positions in a string-value.
+*** Note: an index in a path step is not an error within the argument of the
+functions listed in <<general-syntax>>.
+** Named child element doesn't exist – E.g., /a/b, where the schema allows a to
+have a child b, but there is no child b in existence.
+*** Note: not an error within the argument of the functions listed in
+<<general-syntax>>. Schema authors are advised to use fn:exists(…) to test for
+existence of elements when it is possible that they not exist.
 ** Indexing of non-array non-optional element.
 *** Example: x[1] when x is declared and has both XSD minOccurs="1" and XSD
 maxOccurs="1" explicitly, or by not stating either or both of them.
@@ -97,13 +104,8 @@ or more than one format annotation at an annotation point.
 ** Required property not found.
 * Expressions.
 ** Expression syntax error.
-** Named child element doesn't exist – E.g., /a/b, and there is no child b in
-existence.
-*** Note: no child possible in the schema is a different error, but also a
-Schema Definition Error, as /a/b would not have a type in that case.
-*** Note: This is a Schema Definition Error, as schema authors are advised to
-use fn:exists(…) to test for existence of elements when it is possible that they
-not exist.
+** Named child element is not possible – E.g., /a/b, and no declaration in the
+schema allows a to have a child b, so /a/b has no type.
 ** Variable read but not defined.
 ** Variable assigned after read.
 ** Variable assigned more than once.
@@ -118,5 +120,8 @@ local or global element.
 node, not a sequence of nodes.
 **** There is an exception for the fn:count(…) function, where the path
 expression must be to a node sequence (usually an array or optional element.).
+*** Note: an expression that yields no node because a named child element
+doesn't exist, or an index is out of bounds, is a Processing Error (see
+<<general-syntax>>).
 * Regular Expressions.
 ** Syntax error.

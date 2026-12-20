@@ -14,6 +14,16 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-20
+
+(internal v1.2.2)
+| <<general-syntax>> <<appendix-f-specific-errors-classified>> A path step
+that names an element the schema allows but that does not exist in the Infoset
+is now a Processing Error, like an index out of bounds, instead of a Schema
+Definition Error. Neither is an error within the argument of the functions
+listed in <<general-syntax>>, where it gives the empty sequence.
+See link:https://github.com/OpenGridForum/DFDL/issues/128[(Issue 128)]
+
 a| 2026-12-17
 
 (internal v1.2.2)
