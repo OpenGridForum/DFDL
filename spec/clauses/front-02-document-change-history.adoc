@@ -14,6 +14,16 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-20
+
+(internal v1.2.2)
+| <<bits-within-bit-strings-of-length-8>> Stated that the pseudo code is for
+dfdl:byteOrder 'littleEndian' with dfdl:bitOrder 'mostSignificantBitFirst', and
+added the simple formula for 'littleEndian' with 'leastSignificantBitFirst'.
+<<bits-within-bit-strings-of-length-up-to-8>> Extended the rule to a length of
+exactly 8 and added the formula for 'leastSignificantBitFirst'.
+See link:https://github.com/OpenGridForum/DFDL/issues/117[(Issue 117)]
+
 a| 2026-12-17
 
 (internal v1.2.2)

@@ -1995,12 +1995,17 @@ If unparsing ends when the data stream is not at a byte boundary, the behavior o
 the unparser for the remaining bits of the last byte is implementation-defined.
 A schema that requires those bits to have specific values must describe them, for example with a final element or an alignment fill region that covers them.
 
+[[bits-within-bit-strings-of-length-up-to-8]]
 ===== Bits within Bit Strings of Length +<=+ 8
 
-Any time the length in bits, _M_,  is _< 8_, then when set, the bit at position
-_Z_, starting from the most-significant bit, (typically written on the left)
-supplies value _2^(M-Z)_, and the value of the bit string as an integer is the
-sum of these values for each of its bits.
+Any time the length in bits, _M_,  is _++<=++ 8_ and dfdl:bitOrder is
+'mostSignificantBitFirst', then when set, the bit at position _Z_, starting
+from the most-significant bit, (typically written on the left) supplies value
+_2^(M-Z)_, and the value of the bit string as an integer is the sum of these
+values for each of its bits.
+When dfdl:bitOrder is 'leastSignificantBitFirst', the bit at position _Z_,
+where _Z = 1_ is the first bit of the bit string in the data stream, supplies
+value _2^(Z-1)_.
 
 [[bits-within-bit-strings-of-length-8]]
 ===== Bits within Bit Strings of Length > 8
@@ -2008,16 +2013,15 @@ sum of these values for each of its bits.
 Call _M_ the length of the bit string element in bits.
 In general, when _M > 8_ the contribution of a bit in position _i_ to the
 numeric value of a bit string is given by a formula specific to the
-dfdl:byteOrder.
+dfdl:byteOrder and dfdl:bitOrder.
 
 For dfdl:byteOrder of 'bigEndian' the value of bit _i_ is given by _2^(M
 - i)_, where _i = 1_ is the index of the
 most-significant bit.
 
-For dfdl:byteOrder of 'littleEndian' the value of bit i is given by a more
-complex formula.
-The following pseudo code computes the value of a bit in a littleEndian bit
-string.
+For dfdl:byteOrder of 'littleEndian' and dfdl:bitOrder of
+'mostSignificantBitFirst' the value of bit i is given by a more complex formula.
+The following pseudo code computes the value of a bit in such a bit string.
 It is just a very big expression but is spread out over many local variables to
 illustrate the various sub-calculations clearly.
 DFDL implementations MAY use any way of converting bit strings to the
@@ -2052,6 +2056,10 @@ the value is c'.
         bitValue = bitValueInByte * scaleFactorForBytePosition;
         return bitValue;
 ----
+
+For dfdl:byteOrder of 'littleEndian' and dfdl:bitOrder of
+'leastSignificantBitFirst' the value of bit _i_ is given by _2^(i - 1)_, where
+_i = 1_ is the first bit of the bit string in the data stream.
 
 ====== Examples of Unsigned Integer Conversion
 
