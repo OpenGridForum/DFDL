@@ -81,8 +81,8 @@ data at the current byte offset:
 
 The newline character sequences are defined in <<dfdl-character-class-entities>>
 DFDL Character Class Entities, in
-<<dfdl-character-entities-character-class-entities-and-byte-va>> DFDL Character
-Entities, Character Class Entities, and Byte Values in String Literals.
+<<dfdl-character-class-entities-in-dfdl-string-literals>> DFDL Character Class
+Entities in DFDL String Literals.
 
 The recognition algorithm MUST be greedy.
 If the CR character is matched then the DFDL processor MUST check to see whether
@@ -95,8 +95,8 @@ The string part if recognized if one of the whitespace characters is found in
 the data at the current byte offset.
 The whitespace characters are defined in <<dfdl-character-class-entities>> DFDL
 Character Class Entities, in
-<<dfdl-character-entities-character-class-entities-and-byte-va>> DFDL Character
-Entities, Character Class Entities, and Byte Values in String Literals.
+<<dfdl-character-class-entities-in-dfdl-string-literals>> DFDL Character Class
+Entities in DFDL String Literals.
 
 | DfdlWSPStarEntity
 | The entity is specifying zero or more whitespace characters.
