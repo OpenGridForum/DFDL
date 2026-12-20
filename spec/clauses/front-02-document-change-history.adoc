@@ -14,6 +14,17 @@ ifdef::edition-ogf[]
 [%unnumbered,cols="1,5"]
 |===
 
+a| 2026-12-17
+
+(internal v1.2.2)
+| <<memory-states-for-expression-language-variables>> Corrected the table on
+default values and on reads. A dfdl:newVariableInstance with no default value
+of its own inherits the default value of its dfdl:defineVariable or the value
+provided externally. Reading a variable no longer clears its has-been-set flag,
+so setting it again after a read is a Schema Definition Error, as for any
+second set.
+See link:https://github.com/OpenGridForum/DFDL/issues/121[(Issue 121)]
+
 .2+a| 2026-12-13
 
 (internal v1.2.2)
