@@ -2004,9 +2004,8 @@ Any time the length in bits, _M_,  is _++<=++ 8_ and dfdl:bitOrder is
 from the most-significant bit, (typically written on the left) supplies value
 _2^(M-Z)_, and the value of the bit string as an integer is the sum of these
 values for each of its bits.
-When dfdl:bitOrder is 'leastSignificantBitFirst', the bit at position _Z_,
-where _Z = 1_ is the first bit of the bit string in the data stream, supplies
-value _2^(Z-1)_.
+When dfdl:bitOrder is 'leastSignificantBitFirst', the bit at position _Z_
+supplies value _2^(Z-1)_.
 
 [[bits-within-bit-strings-of-length-8]]
 ===== Bits within Bit Strings of Length > 8
