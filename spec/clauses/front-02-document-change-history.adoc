@@ -17,6 +17,16 @@ ifdef::edition-ogf[]
 a| 2026-12-20
 
 (internal v1.2.2)
+| <<bits-within-bit-strings-of-length-8>> Stated that the pseudo code is for
+dfdl:byteOrder 'littleEndian' with dfdl:bitOrder 'mostSignificantBitFirst', and
+added the simple formula for 'littleEndian' with 'leastSignificantBitFirst'.
+<<bits-within-bit-strings-of-length-up-to-8>> Extended the rule to a length of
+exactly 8 and added the formula for 'leastSignificantBitFirst'.
+See link:https://github.com/OpenGridForum/DFDL/issues/117[(Issue 117)]
+
+a| 2026-12-20
+
+(internal v1.2.2)
 | <<validation>> Replaced the list of constructs checked when validating, which
 omitted XSD totalDigits, fractionDigits, minOccurs and fixed, with a reference
 to <<xsd-facets-min-maxoccurs-default-and-fixed>>, which already describes them
