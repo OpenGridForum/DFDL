@@ -1496,14 +1496,14 @@ During parsing, grouping separators are removed from the data.
 
 *Unparsing*
 
-Unparsing is guided by several parameters all of which can be specified using a
-pattern.
+Unparsing is guided by several parameters.
+Outside scientific notation, all of them except _maximum integer digits_ are
+specified using the pattern.
 The following description applies to formats that do not use scientific
 notation.
 
 If the number of actual integer digits exceeds the _maximum integer digits_,
 then only the least significant digits are output.
-For example, 1997 is formatted as "97" if the maximum integer digits are 2.
 
 If the number of actual integer digits is less than the _minimum integer
 digits_, then leading zeros are added.
@@ -1733,8 +1733,9 @@ whether the leading or trailing digit carries the overpunched sign, if the
 logical type is signed;
 * '{plus}' may be present at the beginning or end of the pattern to indicate
 whether the leading or trailing digit carries the overpunched sign, if the
-logical type is unsigned. If logical type is unsigned and dfdl:textNumberPolicy
-'lax' specified it is a Schema Definition Error if no '{plus}' is present;
+logical type is unsigned. If logical type is unsigned and
+dfdl:textNumberCheckPolicy 'lax' specified it is a Schema Definition Error if no
+'{plus}' is present;
 * the character 'V' may be used to indicate the location of an implied decimal
 point;
 * the character 'P' may be used to indicate the decimal scaling;

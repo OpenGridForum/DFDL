@@ -1153,5 +1153,4 @@ i__nterior-alignment problem__.
 In this scenario a dfdl:outputValueCalc expression depends on the
 dfdl:valueLength function being evaluated for a following complex element which
 due to interior alignments, has a length that depends on its starting position.
-In this case,  a circular deadlock occurs, which is a unparse-time Processing
-Error.
+In this case,  a circular deadlock occurs.

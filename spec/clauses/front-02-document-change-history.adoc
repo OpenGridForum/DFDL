@@ -24,6 +24,15 @@ added the simple formula for 'littleEndian' with 'leastSignificantBitFirst'.
 exactly 8 and added the formula for 'leastSignificantBitFirst'.
 See link:https://github.com/OpenGridForum/DFDL/issues/117[(Issue 117)]
 
+a| 2026-12-20
+
+(internal v1.2.2)
+| <<validation>> Replaced the list of constructs checked when validating, which
+omitted XSD totalDigits, fractionDigits, minOccurs and fixed, with a reference
+to <<xsd-facets-min-maxoccurs-default-and-fixed>>, which already describes them
+as used for validation.
+See link:https://github.com/OpenGridForum/DFDL/issues/122[(Issue 122)]
+
 a| 2026-12-17
 
 (internal v1.2.2)
@@ -34,6 +43,14 @@ provided externally. Reading a variable no longer clears its has-been-set flag,
 so setting it again after a read is a Schema Definition Error, as for any
 second set.
 See link:https://github.com/OpenGridForum/DFDL/issues/121[(Issue 121)]
+
+a| 2026-12-16
+
+(internal v1.2.2)
+| <<dfdl-textnumberpattern-for-dfdl-textnumberrep-standard>> Removed the example
+that formats 1997 as "97", and stated that outside scientific notation the
+maximum integer digits cannot be set by a pattern.
+See link:https://github.com/OpenGridForum/DFDL/issues/116[(Issue 116)]
 
 .2+a| 2026-12-13
 
