@@ -24,13 +24,14 @@ Error.
 less than 1.
 *** Note: same error for dfdl:testBit if bitPos is not 1..8, or for character
 positions in a string-value.
-*** Note: an index in a path step is not an error within the argument of the
-functions listed in <<general-syntax>>.
+*** Note: an index in a path step is not an error when the path is itself the
+argument of one of the functions listed in <<general-syntax>>.
 ** Named child element doesn't exist – E.g., /a/b, where the schema allows a to
 have a child b, but there is no child b in existence.
-*** Note: not an error within the argument of the functions listed in
-<<general-syntax>>. Schema authors are advised to use fn:exists(…) to test for
-existence of elements when it is possible that they not exist.
+*** Note: not an error when the path is itself the argument of one of the
+functions listed in <<general-syntax>>. Schema authors are advised to use
+fn:exists(…) to test for existence of elements when it is possible that they not
+exist.
 ** Indexing of non-array non-optional element.
 *** Example: x[1] when x is declared and has both XSD minOccurs="1" and XSD
 maxOccurs="1" explicitly, or by not stating either or both of them.

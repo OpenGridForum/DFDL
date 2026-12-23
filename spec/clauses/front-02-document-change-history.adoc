@@ -20,8 +20,10 @@ a| 2026-12-20
 | <<general-syntax>> <<appendix-f-specific-errors-classified>> A path step
 that names an element the schema allows but that does not exist in the Infoset
 is now a Processing Error, like an index out of bounds, instead of a Schema
-Definition Error. Neither is an error within the argument of the functions
-listed in <<general-syntax>>, where it gives the empty sequence.
+Definition Error. Neither is an error when the path is itself the argument of one
+of the functions listed in <<general-syntax>>, where it gives the empty sequence.
+<<dfdl-expression-syntax>> In ".[n]" where n is not equal to 1, the index is out
+of bounds, instead of returning an empty node sequence.
 See link:https://github.com/OpenGridForum/DFDL/issues/128[(Issue 128)]
 
 a| 2026-12-17

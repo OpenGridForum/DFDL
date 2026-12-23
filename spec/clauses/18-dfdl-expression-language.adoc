@@ -320,9 +320,14 @@ containing more than one item.
 However, it is a Processing Error if a path step names an element that the
 schema allows at that point but that does not exist in the Infoset, or if the
 index in a path step is less than 1 or greater than the number of occurrences.
-Neither is an error within the argument of fn:count, fn:empty, fn:exists,
-fn:nilled, fn:not or dfdl:checkConstraints, where such a path step gives the
+Neither is an error when the path is itself the argument of fn:count, fn:empty,
+fn:exists, fn:nilled, fn:not or dfdl:checkConstraints, where the path gives the
 empty sequence.
+This exception does not apply to a path that is only part of the argument, or
+that is used in an index.
+For example, if there is no element _flag_ then fn:not(../flag) returns true, but
+fn:not(../flag eq 'Y') is a Processing Error, and if there is no element _n_ then
+fn:exists(../a[../n]) is a Processing Error.
 Schema authors are advised to use fn:exists(…) to test for the existence of an
 element when it is possible that it does not exist.
 
@@ -519,8 +524,8 @@ other places in XML and DFDL Schemas such as the ref property of an element
 reference, or the dfdl:ref property of a DFDL format annotation. There a QName
 with no prefix must always be referring to a global declaration or definition,
 and so is augmented with the default namespace when needed.
-. The _FilterExpr_ ".[1]" is the same as ".". The _FilterExpr_ ".[n]" where n is
-not equal to 1 returns an empty node sequence.
+. The _FilterExpr_ ".[1]" is the same as ".". In the _FilterExpr_ ".[n]"
+where n is not equal to 1, the index is out of bounds (see <<general-syntax>>).
 
 === Constructors, Functions and Operators
 
